@@ -141,10 +141,6 @@ class Many(Parser):
     def run(self, pos : int, tar ):
         data = list()
         while True:
-            try:
-                (pos, res) = self.parser.run(pos, tar)
-            except:
-                break
             data.append(res)
         return (pos, data)
 
