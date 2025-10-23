@@ -114,9 +114,51 @@ class KeepLeft(Parser):
 
 class Choice(Parser):
 
-    def __init__(self, *parsers) -> None:
+    def __init__(self, start: int, end: int, msg: str, parser: Parser) ->None:
+        super().__init__(msg)
+        self.start = start
+        self.end = end
+        self.msg = msg
+        self.parser = parser
+
+    def __str__(self):
+        return f"ParseError at {self.start}-{self.end}: {self.msg}"
+
+    def __init__(self, *parsers) ->None:
         super().__init__()
         self.parsers = list(parsers)
+
+    def run(self, pos: int, tar):
+        data = []
+        while True:
+            try:
+                (pos, res) = self.parser.run(pos, tar)
+                data.append(res)
+            except:
+                break
+        return (pos, data)
+
+    def __init__(self, parser: Parser, func) ->None:
+        super().__init__()
+        self.parser = parser
+        self.funcs = [func]
+
+    def map(self, func) ->Parser:
+        self.funcs.append(func)
+        return self
+
+    def run(self, pos: int, tar):
+        (pos, res) = self.parser.run(pos, tar)
+        for func in self.funcs:
+            res = func(res)
+        return (pos, res)
+
+    def run(self, pos: int, tar):
+        try:
+            result = self.parser.run(pos, tar)
+        except ParseError as e:
+            result = self.func(e)
+        return result
 
     def __or__(self, other):
         self.parsers.append(other)
