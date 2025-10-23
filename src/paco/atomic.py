@@ -27,9 +27,6 @@ class Literal(Parser):
     def run(self, pos : int, tar : str):
         if tar.startswith(self.literal,pos):
             return (pos + self.length, self.literal)
-        if len(tar) > (pos + self.length-1):
-            msg = f"Tried to match '{self.literal}' but got '{tar[pos:pos+self.length]}'"
-            raise ParseError(pos, pos + self.length, msg, self)
         msg = f"Tried to match '{self.literal}' but got EOF"
         raise ParseError(pos, pos + self.length, msg, self)
         
