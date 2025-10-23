@@ -123,12 +123,6 @@ class Choice(Parser):
         return self
 
     def run(self, pos : int, tar):
-        for p in self.parsers:
-            try:
-                return p.run(pos, tar)
-            except:
-                continue
-            
         msg = "No choice was left"
         raise ParseError(pos, pos, msg, self)
 
